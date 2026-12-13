@@ -136,7 +136,6 @@
       const path = window.location.pathname;
       const isFixedPage = path.includes('/about/') ||
                           path.includes('/link/') ||
-                          path.includes('/archives/') ||
                           path.includes('/tags/') ||
                           path.includes('/categories/');
       if (isFixedPage) {

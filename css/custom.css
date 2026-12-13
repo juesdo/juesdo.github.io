@@ -297,9 +297,9 @@ code, pre, pre code, .highlight, .highlight code, .codehilite {
   z-index: 999 !important;
 }
 /* ==========================================================================
-   归档、标签、分类页面玻璃态卡片适配
+   标签、分类页面玻璃态卡片适配
    ========================================================================== */
-#archive, #tag, #category,
+#tag, #category,
 #page:has(.tag-cloud-list),
 #page:has(.category-lists) {
   background: rgba(8, 13, 26, 0.6) !important;
@@ -310,7 +310,6 @@ code, pre, pre code, .highlight, .highlight code, .codehilite {
   border-radius: 12px;
 }
 
-[data-theme="light"] #archive,
 [data-theme="light"] #tag,
 [data-theme="light"] #category,
 [data-theme="light"] #page:has(.tag-cloud-list),
@@ -321,9 +320,6 @@ code, pre, pre code, .highlight, .highlight code, .codehilite {
 }
 
 /* 适配文字颜色 */
-#archive .article-sort-item-title,
-#archive .article-sort-title,
-#archive .article-sort-item-time time,
 #tag .article-sort-item-title,
 #tag .article-sort-title,
 #tag .article-sort-item-time time,
@@ -337,9 +333,6 @@ code, pre, pre code, .highlight, .highlight code, .codehilite {
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
-[data-theme="light"] #archive .article-sort-item-title,
-[data-theme="light"] #archive .article-sort-title,
-[data-theme="light"] #archive .article-sort-item-time time,
 [data-theme="light"] #tag .article-sort-item-title,
 [data-theme="light"] #tag .article-sort-title,
 [data-theme="light"] #tag .article-sort-item-time time,
@@ -1176,4 +1169,250 @@ body:has(#body-wrap.post),
 #body-wrap.post #footer {
   margin-top: 0 !important;
   padding: 8px 16px 40px !important;
+}
+
+/* ==========================================================================
+   8. 归档页 Fluid 风格重构 (Fluid-Style Archive Board & List)
+   仅作用于包含 #archive 的归档页，不影响 #tag / #category / #about / #link
+   ========================================================================== */
+body:has(#archive),
+#body-wrap:has(#archive) {
+  background-color: #eeeeee;
+}
+
+[data-theme="dark"] body:has(#archive),
+[data-theme="dark"] #body-wrap:has(#archive) {
+  background-color: #181c27;
+}
+
+#body-wrap:has(#archive) #page-header.not-home-page {
+  height: 50vh;
+  min-height: 320px;
+  max-height: 460px;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#body-wrap:has(#archive) #page-header.not-home-page::before {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+#body-wrap:has(#archive) #page-header #page-site-info {
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+#body-wrap:has(#archive) #page-header #site-title {
+  font-size: 2.25rem !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+#body-wrap:has(#archive) #content-inner {
+  display: block !important;
+  max-width: 900px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 20px 44px !important;
+  box-sizing: border-box;
+}
+
+#body-wrap:has(#archive) #archive {
+  width: 100% !important;
+  margin-top: -3.2rem;
+  position: relative;
+  z-index: 3;
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 10px !important;
+  padding: 48px 64px !important;
+  box-shadow: 0 12px 15px 0 rgba(0, 0, 0, 0.16), 0 17px 50px 0 rgba(0, 0, 0, 0.12) !important;
+  border: none !important;
+}
+
+[data-theme="dark"] #body-wrap:has(#archive) #archive {
+  background: #252d38 !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+#archive .article-sort {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-left: none !important;
+}
+
+#archive .article-sort-title::before,
+#archive .article-sort-title::after,
+#archive .article-sort-item::before {
+  display: none !important;
+  content: none !important;
+}
+
+#archive .article-sort-title {
+  position: static !important;
+  margin: 0 0 1.25rem 0 !important;
+  padding: 0 0 1rem 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  color: #3c4858 !important;
+  border-bottom: 1px solid #eaecef;
+}
+
+[data-theme="dark"] #archive .article-sort-title {
+  color: #e2e8f0 !important;
+  border-bottom-color: #435266;
+}
+
+#archive .article-sort-item.year {
+  display: block !important;
+  height: auto !important;
+  margin: 1.75rem 0 0.75rem 0 !important;
+  padding: 0 0.5rem !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4;
+  color: #3c4858 !important;
+  background: transparent !important;
+}
+
+#archive .article-sort-item.year:first-child {
+  margin-top: 0.25rem !important;
+}
+
+[data-theme="dark"] #archive .article-sort-item.year {
+  color: #e2e8f0 !important;
+}
+
+#archive .article-sort-item:not(.year) {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  margin: 2px 0 !important;
+  padding: 0.75rem 1.25rem !important;
+  border-radius: 6px !important;
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+#archive .article-sort-item:not(.year):hover {
+  background-color: #f8f9fa !important;
+}
+
+[data-theme="dark"] #archive .article-sort-item:not(.year):hover {
+  background-color: #313b4a !important;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-img,
+#archive .article-sort-item:not(.year) .article-sort-item-time i {
+  display: none !important;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-info {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 1.25rem;
+  padding: 0 !important;
+  width: 100%;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-time {
+  flex: 0 0 auto;
+  min-width: 3.2rem;
+  font-size: 0.92rem !important;
+  color: #718096 !important;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+[data-theme="dark"] #archive .article-sort-item:not(.year) .article-sort-item-time {
+  color: #a7a9ad !important;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-time time {
+  padding-left: 0 !important;
+  color: inherit !important;
+  cursor: pointer !important;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  font-size: 1rem !important;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3c4858 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+[data-theme="dark"] #archive .article-sort-item:not(.year) .article-sort-item-title {
+  color: #c4c6c9 !important;
+}
+
+#archive .article-sort-item:not(.year) .article-sort-item-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+#archive .article-sort-item:not(.year):hover .article-sort-item-title,
+#archive .article-sort-item:not(.year):hover .article-sort-item-time {
+  color: #30a9de !important;
+  transform: none !important;
+}
+
+#archive #pagination {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+#archive #pagination .page-number.current {
+  background: #30a9de;
+  border-radius: 4px;
+}
+
+#body-wrap:has(#archive) #footer {
+  margin-top: 0 !important;
+  padding: 8px 16px 40px !important;
+}
+
+@media screen and (max-width: 768px) {
+  #body-wrap:has(#archive) #page-header.not-home-page {
+    height: 40vh;
+    min-height: 260px;
+  }
+
+  #body-wrap:has(#archive) #page-header #site-title {
+    font-size: 1.75rem !important;
+  }
+
+  #body-wrap:has(#archive) #content-inner {
+    padding: 0 12px 36px !important;
+  }
+
+  #body-wrap:has(#archive) #archive {
+    margin-top: -2rem;
+    padding: 28px 20px !important;
+  }
+
+  #archive .article-sort-item:not(.year) {
+    padding: 0.65rem 0.75rem !important;
+  }
+
+  #archive .article-sort-item:not(.year) .article-sort-item-info {
+    gap: 0.85rem;
+  }
 }
