@@ -1416,3 +1416,187 @@ body:has(#archive),
     gap: 0.85rem;
   }
 }
+
+/* ==========================================================================
+   9. 首页 Fluid 风格画布与文章列表重构 (Fluid-Style Homepage Canvas & Board)
+   ========================================================================== */
+body:has(#recent-posts),
+#body-wrap:has(#recent-posts) {
+  background-color: #eeeeee;
+}
+
+[data-theme="dark"] body:has(#recent-posts),
+[data-theme="dark"] #body-wrap:has(#recent-posts) {
+  background-color: #181c27;
+}
+
+[data-theme="dark"] #body-wrap:has(#recent-posts) #page-header.nav-fixed > #nav,
+[data-theme="dark"] #body-wrap.post #page-header.nav-fixed > #nav,
+[data-theme="dark"] #body-wrap:has(#archive) #page-header.nav-fixed > #nav {
+  background: rgba(37, 45, 56, 0.85) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#body-wrap:has(#recent-posts) #content-inner {
+  display: block !important;
+  max-width: 900px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 40px 20px 44px !important;
+  box-sizing: border-box;
+}
+
+#body-wrap:has(#recent-posts) #recent-posts {
+  width: 100% !important;
+  position: relative;
+  z-index: 3;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 40px 56px !important;
+  box-shadow: 0 12px 15px 0 rgba(0, 0, 0, 0.16), 0 17px 50px 0 rgba(0, 0, 0, 0.12) !important;
+  border: none !important;
+}
+
+[data-theme="dark"] #body-wrap:has(#recent-posts) #recent-posts {
+  background: #252d38 !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+#recent-posts .recent-post-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 26px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #eaecef;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item {
+  border-bottom-color: #435266;
+}
+
+#recent-posts .recent-post-item:hover {
+  box-shadow: none !important;
+}
+
+#recent-posts .recent-post-item:first-child {
+  padding-top: 4px !important;
+}
+
+#recent-posts .recent-post-item:last-child {
+  border-bottom: none !important;
+  padding-bottom: 4px !important;
+}
+
+#recent-posts .recent-post-item .post_cover {
+  width: 34%;
+  height: 160px;
+  border-radius: 6px;
+  box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+#recent-posts .recent-post-item > .recent-post-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  order: 1;
+  font-size: 1.45rem !important;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #3c4858 !important;
+  transition: color 0.2s ease;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .article-title {
+  color: #e2e8f0 !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title:hover {
+  color: #30a9de !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .content {
+  order: 2;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #718096 !important;
+  -webkit-line-clamp: 3;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .content {
+  color: #c4c6c9 !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
+  order: 3;
+  margin: 10px 0 0 !important;
+  font-size: 0.85rem;
+  color: #718096 !important;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
+  color: #a7a9ad !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap a {
+  color: inherit !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap a:hover {
+  color: #30a9de !important;
+  text-decoration: none !important;
+}
+
+#recent-posts #pagination {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+#recent-posts #pagination .page-number.current {
+  background: #30a9de;
+  border-radius: 4px;
+}
+
+#body-wrap:has(#recent-posts) #footer {
+  margin-top: 0 !important;
+  padding: 8px 16px 40px !important;
+}
+
+@media screen and (max-width: 768px) {
+  #body-wrap:has(#recent-posts) #content-inner {
+    padding: 24px 12px 36px !important;
+  }
+
+  #body-wrap:has(#recent-posts) #recent-posts {
+    padding: 24px 20px !important;
+  }
+
+  #recent-posts .recent-post-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px 0 !important;
+  }
+
+  #recent-posts .recent-post-item .post_cover {
+    width: 100%;
+    height: 180px;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info > .article-title {
+    font-size: 1.25rem !important;
+  }
+}
