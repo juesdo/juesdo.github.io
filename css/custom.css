@@ -1148,6 +1148,14 @@ body:has(#body-wrap.post),
   width: 100% !important;
 }
 
+/* 修复：悬停时 Butterfly 会把 .info-1 设为 opacity:0 并上移，而 .info-2 已隐藏，导致文字消失 */
+#body-wrap.post #pagination.pagination-post .pagination-related:hover .info-1,
+#body-wrap.post #pagination.pagination-post .pagination-related:not(.no-desc):hover .info-1 {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
 #body-wrap.post #pagination.pagination-post .info-item-1 {
   color: #718096 !important;
   font-size: 0.85rem;
