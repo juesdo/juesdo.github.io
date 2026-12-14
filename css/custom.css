@@ -1681,3 +1681,13 @@ body:has(#recent-posts),
     font-size: 1.25rem !important;
   }
 }
+
+/* 隐藏文章页顶部导航栏悬停时的“返回首页”标识 */
+#nav .nav-page-title > :not(:first-child) {
+  display: none !important;
+}
+#nav .nav-page-title:hover > :first-child {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
