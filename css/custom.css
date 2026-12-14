@@ -1181,6 +1181,71 @@ body:has(#body-wrap.post),
   color: #30a9de !important;
 }
 
+/* 6b. 上/下一篇改为 Fluid 风格：去掉“上一篇/下一篇”文字，箭头 + 标题 */
+#body-wrap.post #pagination.pagination-post {
+  flex-direction: row !important;
+}
+#body-wrap.post #pagination.pagination-post .pagination-related {
+  overflow: visible !important;
+}
+#body-wrap.post #pagination.pagination-post .info-item-1 {
+  display: none !important;
+}
+#body-wrap.post #pagination.pagination-post .info .info-1 {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2c3e50 !important;
+  transition: color 0.15s ease;
+}
+[data-theme="dark"] #body-wrap.post #pagination.pagination-post .info .info-1 {
+  color: #c4c6c9 !important;
+}
+#body-wrap.post #pagination.pagination-post .info.text-right .info-1 {
+  justify-content: flex-end;
+}
+#body-wrap.post #pagination.pagination-post .info-item-2 {
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  -webkit-line-clamp: 2 !important;
+  color: inherit !important;
+}
+#body-wrap.post #pagination.pagination-post .info:not(.text-right) .info-1::before,
+#body-wrap.post #pagination.pagination-post .info.text-right .info-1::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+#body-wrap.post #pagination.pagination-post .info:not(.text-right) .info-1::before {
+  transform: rotate(45deg);
+  margin-left: 0.2rem;
+}
+#body-wrap.post #pagination.pagination-post .info.text-right .info-1::after {
+  transform: rotate(-135deg);
+  margin-right: 0.2rem;
+}
+#body-wrap.post #pagination.pagination-post .pagination-related:hover .info-1 {
+  color: #30a9de !important;
+}
+#body-wrap.post #pagination.pagination-post .pagination-related:hover .info:not(.text-right) .info-1::before {
+  animation: juesdo-prev-nudge 1s ease-in-out 0.1s infinite;
+}
+#body-wrap.post #pagination.pagination-post .pagination-related:hover .info.text-right .info-1::after {
+  animation: juesdo-next-nudge 1s ease-in-out 0.1s infinite;
+}
+@keyframes juesdo-prev-nudge {
+  0%, 100% { transform: translateX(0) rotate(45deg); }
+  50% { transform: translateX(-0.35rem) rotate(45deg); }
+}
+@keyframes juesdo-next-nudge {
+  0%, 100% { transform: translateX(0) rotate(-135deg); }
+  50% { transform: translateX(0.35rem) rotate(-135deg); }
+}
+
 /* 7. 文章页页脚间距适配（保持无框 Fluid 风格） */
 #body-wrap.post #footer {
   margin-top: 0 !important;
