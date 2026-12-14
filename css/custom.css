@@ -1140,6 +1140,14 @@ body:has(#body-wrap.post),
   padding: 6px 4px !important;
 }
 
+/* 修复：Butterfly 默认 .info-1 为 absolute，被 overflow:hidden 裁掉 */
+#body-wrap.post #pagination.pagination-post .info .info-1 {
+  position: static !important;
+  transform: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
 #body-wrap.post #pagination.pagination-post .info-item-1 {
   color: #718096 !important;
   font-size: 0.85rem;
