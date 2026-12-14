@@ -1682,7 +1682,21 @@ body:has(#recent-posts),
   }
 }
 
-/* 隐藏文章页顶部导航栏悬停时的“返回首页”标识 */
+/* 顶部导航栏左侧站名与文章标题改为普通文字展示，禁用超链接与“返回首页”悬停提示 */
+#nav #blog-info,
+#nav #blog-info a {
+  pointer-events: none !important;
+  cursor: default !important;
+  text-decoration: none !important;
+}
+#nav #blog-info a:hover {
+  color: var(--light-grey) !important;
+}
+#page-header.nav-fixed #nav #blog-info:hover,
+#page-header.nav-fixed #nav #blog-info a:hover,
+#page-header.not-top-img #nav #blog-info a:hover {
+  color: var(--font-color) !important;
+}
 #nav .nav-page-title > :not(:first-child) {
   display: none !important;
 }
